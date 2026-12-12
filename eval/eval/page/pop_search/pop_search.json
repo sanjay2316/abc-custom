@@ -1,0 +1,25 @@
+{
+ "content": null,
+ "creation": "2026-12-12 12:06:14.237984",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-12 16:52:14.171768",
+ "modified_by": "Administrator",
+ "module": "Eval",
+ "name": "pop-search",
+ "owner": "Administrator",
+ "page_name": "pop-search",
+ "roles": [
+  {
+   "role": "Purchase Master Manager"
+  }
+ ],
+ "script": null,
+ "shared_page": 0,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "POP search",
+ "type": ""
+}

@@ -53,6 +53,9 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"PO Processing" : "public/js/po_processing.js",
+"Purchase Order" : "public/js/purchase_order.js"
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -73,7 +76,9 @@ app_license = "mit"
 # role_home_page = {
 # 	"Role": "home_page"
 # }
-
+role_home_page = {
+    "Purchase Master Manager": "http://frappe.finaleval:8001/desk/eval/pop-search"
+}
 # Generators
 # ----------
 
@@ -166,7 +171,6 @@ app_license = "mit"
 # 		"on_trash": "method"
 # 	}
 # }
-
 # Scheduled Tasks
 # ---------------
 
