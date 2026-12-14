@@ -1,0 +1,934 @@
+{% extends "templates/abc_portal/base.html" %}
+
+{% block portal_content %}
+
+<div class="abc-panel">
+
+    <h2>AI Laptop Advisor</h2>
+
+    <p class="text-muted">
+        Describe your business requirements and
+        receive intelligent laptop recommendations.
+    </p>
+
+</div>
+
+<div class="abc-panel">
+
+    <h4>Business Requirements</h4>
+
+    <form id="ai-advisor-form">
+
+        {% if customer_ids | length > 1 %}
+
+        <div class="form-group">
+
+            <label for="customer">Customer</label>
+
+            <select id="customer" class="form-control" required>
+
+                <option value="">Select Customer</option>
+
+                {% for customer in customer_ids %}
+
+                <option value="{{ customer | e }}">
+                    {{ customer | e }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        {% endif %}
+
+        <div class="form-group">
+
+            <label for="description">
+                Describe your requirements
+            </label>
+
+            <textarea id="description" class="form-control" rows="6" minlength="10" maxlength="3000"
+                placeholder="Example: We need laptops for software developers using VS Code, Docker and Python."
+                required></textarea>
+
+            <small class="text-muted">
+                Requirements are processed by an external AI service.
+                Do not include confidential information.
+            </small>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label for="quantity">
+                        Required Quantity
+                    </label>
+
+                    <input type="number" id="quantity" class="form-control" min="1" max="10000" step="1" required>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="form-group">
+
+                    <label for="budget">
+                        Budget per Laptop (₹)
+                    </label>
+
+                    <input type="number" id="budget" class="form-control" min="0.01" max="999999999.99" step="0.01"
+                        required>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit" id="generate-button" class="btn btn-primary mt-3">
+
+            Get AI Suggestions
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- AI Recommendation Section -->
+
+<div class="abc-panel" id="ai-result" hidden>
+
+    <h4>AI Recommendations</h4>
+
+    <p class="text-muted">
+        Prices are estimates, excluding taxes and
+        quotation-specific adjustments.
+    </p>
+
+    <div id="recommendation-output"></div>
+
+    <p id="selected-configuration" class="mt-3 font-weight-bold"></p>
+
+    <button type="button" id="submit-requirement-button" class="btn btn-primary mt-3" hidden>
+
+        Submit Requirement
+
+    </button>
+
+</div>
+
+
+<script>
+
+    frappe.ready(function () {
+
+        const form = document.getElementById(
+            "ai-advisor-form"
+        );
+
+        const result = document.getElementById(
+            "ai-result"
+        );
+
+        const output = document.getElementById(
+            "recommendation-output"
+        );
+
+        const generateButton = document.getElementById(
+            "generate-button"
+        );
+
+        const selection = document.getElementById(
+            "selected-configuration"
+        );
+
+        const submitButton = document.getElementById(
+            "submit-requirement-button"
+        );
+
+        let selectedRecommendation = null;
+
+        let recommendationInputs = null;
+
+        let isBusy = false;
+
+
+        // -----------------------------------------
+        // FORMAT CURRENCY
+        // -----------------------------------------
+
+        function format_currency(amount) {
+
+            return Number(amount).toLocaleString("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        // -----------------------------------------
+        // CREATE HTML ELEMENTS SAFELY
+        // -----------------------------------------
+
+        function create_element(tag, className, text) {
+
+            const element = document.createElement(tag);
+
+            if (className) {
+                element.className = className;
+            }
+
+            if (text !== undefined) {
+                element.textContent = text;
+            }
+
+            return element;
+
+        }
+
+
+        // -----------------------------------------
+        // RESET RECOMMENDATIONS
+        // -----------------------------------------
+
+        function reset_recommendations() {
+
+            selectedRecommendation = null;
+
+            recommendationInputs = null;
+
+            selection.textContent = "";
+
+            submitButton.hidden = true;
+
+            output.replaceChildren();
+
+            result.hidden = true;
+
+        }
+
+
+        // -----------------------------------------
+        // DISABLE CONTROLS DURING API REQUEST
+        // -----------------------------------------
+
+        function lock_controls() {
+
+            isBusy = true;
+
+            const controls = [
+                ...form.elements,
+                ...output.querySelectorAll("button"),
+                submitButton
+            ];
+
+            const disabledStates = controls.map(
+                control => control.disabled
+            );
+
+            controls.forEach(
+                control => control.disabled = true
+            );
+
+            return function unlock_controls() {
+
+                controls.forEach(function (control, index) {
+
+                    control.disabled = disabledStates[index];
+
+                });
+
+                isBusy = false;
+
+                generateButton.textContent =
+                    "Get AI Suggestions";
+
+                submitButton.textContent =
+                    "Submit Requirement";
+
+            };
+
+        }
+
+
+        // -----------------------------------------
+        // DISPLAY RECOMMENDATION CARDS
+        // -----------------------------------------
+
+        function render_recommendations(recommendations) {
+
+            output.replaceChildren();
+
+            const row = create_element("div", "row");
+
+            recommendations.forEach(function (item) {
+
+                const column = create_element(
+                    "div",
+                    "col-md-6 mb-3"
+                );
+
+                const card = create_element(
+                    "div",
+                    "card h-100"
+                );
+
+                const body = create_element(
+                    "div",
+                    "card-body"
+                );
+
+
+                // Recommendation category
+
+                body.appendChild(create_element(
+                    "span",
+                    "badge badge-primary mb-3",
+                    item.category
+                ));
+
+
+                // Laptop name
+
+                body.appendChild(create_element(
+                    "h4",
+                    "card-title",
+                    item.item_name
+                ));
+
+                body.appendChild(create_element(
+                    "p",
+                    "text-muted",
+                    item.item_code
+                ));
+
+
+                // Unit price
+
+                body.appendChild(create_element(
+                    "h3",
+                    "text-primary",
+                    format_currency(item.unit_price)
+                ));
+
+                body.appendChild(create_element(
+                    "p",
+                    "text-muted",
+                    "Price per laptop"
+                ));
+
+
+                // Specifications
+
+                body.appendChild(create_element(
+                    "h5",
+                    "mt-3",
+                    "Specifications"
+                ));
+
+                const specifications = create_element(
+                    "ul",
+                    "list-unstyled"
+                );
+
+                Object.entries(item.specifications || {})
+                    .forEach(function ([attribute, value]) {
+
+                        specifications.appendChild(
+                            create_element(
+                                "li",
+                                "mb-2",
+                                attribute + ": " + value
+                            )
+                        );
+
+                    });
+
+                body.appendChild(specifications);
+
+                body.appendChild(
+                    document.createElement("hr")
+                );
+
+
+                // Pricing summary
+
+                const pricing = [
+
+                    ["Quantity", item.quantity],
+
+                    [
+                        "Total Budget",
+                        format_currency(item.total_budget)
+                    ],
+
+                    [
+                        "Estimated Total",
+                        format_currency(item.total_price)
+                    ],
+
+                    [
+                        "Remaining Budget",
+                        format_currency(item.remaining_budget)
+                    ]
+
+                ];
+
+                pricing.forEach(function ([label, value]) {
+
+                    const priceRow = create_element(
+                        "div",
+                        "d-flex justify-content-between mb-2"
+                    );
+
+                    priceRow.appendChild(
+                        create_element("span", "", label)
+                    );
+
+                    priceRow.appendChild(
+                        create_element("strong", "", value)
+                    );
+
+                    body.appendChild(priceRow);
+
+                });
+
+                body.appendChild(
+                    document.createElement("hr")
+                );
+
+
+                // AI reasoning
+
+                body.appendChild(create_element(
+                    "h5",
+                    "",
+                    "Why this laptop?"
+                ));
+
+                body.appendChild(create_element(
+                    "p",
+                    "",
+                    item.reasoning
+                ));
+
+
+                // AI limitations
+
+                if (item.limitations) {
+
+                    body.appendChild(create_element(
+                        "h5",
+                        "",
+                        "Limitations"
+                    ));
+
+                    body.appendChild(create_element(
+                        "p",
+                        "text-muted",
+                        item.limitations
+                    ));
+
+                }
+
+
+                // Select configuration button
+
+                const selectButton = create_element(
+                    "button",
+                    "btn btn-outline-primary btn-block mt-3 configuration-button",
+                    "Select Configuration"
+                );
+
+                selectButton.type = "button";
+
+                selectButton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+
+                // Select configuration event
+
+                selectButton.addEventListener(
+                    "click",
+                    function () {
+
+                        if (isBusy || !recommendationInputs) {
+                            return;
+                        }
+
+                        selectedRecommendation = item;
+
+
+                        // Reset other selection buttons
+
+                        output.querySelectorAll(
+                            ".configuration-button"
+                        ).forEach(function (button) {
+
+                            button.classList.remove(
+                                "btn-success"
+                            );
+
+                            button.classList.add(
+                                "btn-outline-primary"
+                            );
+
+                            button.textContent =
+                                "Select Configuration";
+
+                            button.setAttribute(
+                                "aria-pressed",
+                                "false"
+                            );
+
+                        });
+
+
+                        // Highlight selected button
+
+                        selectButton.classList.remove(
+                            "btn-outline-primary"
+                        );
+
+                        selectButton.classList.add(
+                            "btn-success"
+                        );
+
+                        selectButton.textContent =
+                            "Configuration Selected";
+
+                        selectButton.setAttribute(
+                            "aria-pressed",
+                            "true"
+                        );
+
+
+                        // Display selected laptop
+
+                        selection.textContent =
+                            "Selected Configuration: " +
+                            item.item_name;
+
+
+                        // Show submit button
+
+                        submitButton.hidden = false;
+
+                        frappe.show_alert({
+                            message: "Configuration selected",
+                            indicator: "green"
+                        });
+
+                    }
+                );
+
+                body.appendChild(selectButton);
+
+                card.appendChild(body);
+
+                column.appendChild(card);
+
+                row.appendChild(column);
+
+            });
+
+            output.appendChild(row);
+
+        }
+
+
+        // -----------------------------------------
+        // RESET WHEN CUSTOMER CHANGES INPUTS
+        // -----------------------------------------
+
+        form.addEventListener(
+            "input",
+            reset_recommendations
+        );
+
+        form.addEventListener(
+            "change",
+            reset_recommendations
+        );
+
+
+        // -----------------------------------------
+        // GENERATE AI RECOMMENDATIONS
+        // -----------------------------------------
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            if (isBusy) {
+                return;
+            }
+
+            const description = document
+                .getElementById("description").value.trim();
+
+            const quantity = Number(document
+                .getElementById("quantity").value);
+
+            const budget = Number(document
+                .getElementById("budget").value);
+
+            const customer = document
+                .getElementById("customer")?.value;
+
+
+            // Validate description
+
+            if (
+                description.length < 10 ||
+                description.length > 3000
+            ) {
+
+                frappe.msgprint(
+                    "Please enter a valid detailed requirement."
+                );
+
+                return;
+
+            }
+
+
+            // Validate quantity and budget
+
+            if (
+                !Number.isSafeInteger(quantity) ||
+                quantity <= 0 ||
+                quantity > 10000 ||
+                !Number.isFinite(budget) ||
+                budget <= 0 ||
+                budget > 999999999.99
+            ) {
+
+                frappe.msgprint(
+                    "Enter a valid quantity and budget."
+                );
+
+                return;
+
+            }
+
+
+            // Validate customer selection
+
+            if (
+                document.getElementById("customer") &&
+                !customer
+            ) {
+
+                frappe.msgprint(
+                    "Please select a Customer."
+                );
+
+                return;
+
+            }
+
+
+            // Clear previous recommendations
+
+            reset_recommendations();
+
+
+            // Prepare API arguments
+
+            const args = {
+                description: description,
+                quantity: quantity,
+                budget_per_laptop: budget
+            };
+
+            if (customer) {
+                args.customer = customer;
+            }
+
+
+            // Disable controls
+
+            const unlock_controls = lock_controls();
+
+            generateButton.textContent =
+                "Analyzing Requirements...";
+
+
+            // Call recommendation API
+
+            frappe.call({
+
+                method:
+                    "eval.portal.ai_advisor.get_recommendations",
+
+                type: "POST",
+
+                args: args,
+
+                freeze: true,
+
+                freeze_message:
+                    "Analyzing your requirements...",
+
+                callback: function (r) {
+
+                    unlock_controls();
+
+                    if (r.exc) {
+                        return;
+                    }
+
+                    const response = r.message || {};
+
+                    const recommendations =
+                        response.recommendations;
+
+                    result.hidden = false;
+
+
+                    // No recommendations
+
+                    if (
+                        !Array.isArray(recommendations) ||
+                        recommendations.length === 0
+                    ) {
+
+                        output.appendChild(create_element(
+                            "p",
+                            "text-muted",
+                            response.message ||
+                            "No suitable configuration found."
+                        ));
+
+                        return;
+
+                    }
+
+
+                    // Preserve inputs used for recommendations
+
+                    recommendationInputs = {
+                        ...args
+                    };
+
+
+                    // Display recommendation cards
+
+                    render_recommendations(
+                        recommendations
+                    );
+
+                },
+
+                error: function () {
+
+                    unlock_controls();
+
+                    result.hidden = false;
+
+                    output.replaceChildren(
+                        create_element(
+                            "p",
+                            "text-danger",
+                            "Unable to generate recommendations. Please try again."
+                        )
+                    );
+
+                }
+
+            });
+
+        });
+
+
+        // -----------------------------------------
+        // SUBMIT SELECTED LAPTOP REQUIREMENT
+        // -----------------------------------------
+
+        submitButton.addEventListener("click", function () {
+
+            if (isBusy) {
+                return;
+            }
+
+            if (
+                !selectedRecommendation ||
+                !recommendationInputs
+            ) {
+
+                frappe.msgprint(
+                    "Please select a configuration."
+                );
+
+                return;
+
+            }
+
+            const item = selectedRecommendation;
+
+            const inputs = {
+                ...recommendationInputs
+            };
+
+
+            // Confirmation dialog
+
+            const confirmed = window.confirm(
+
+                "Confirm Laptop Requirement\n\n" +
+
+                "Laptop: " +
+                item.item_name + "\n" +
+
+                "Quantity: " +
+                inputs.quantity + "\n" +
+
+                "Price per Laptop: " +
+                format_currency(item.unit_price) + "\n" +
+
+                "Estimated Total: " +
+                format_currency(item.total_price) + "\n" +
+
+                "Remaining Budget: " +
+                format_currency(item.remaining_budget) +
+
+                "\n\nDo you want to submit this requirement?"
+
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            // Prepare submission arguments
+
+            const args = {
+
+                item_code: item.item_code,
+
+                description: inputs.description,
+
+                quantity: inputs.quantity,
+
+                budget_per_laptop:
+                    inputs.budget_per_laptop
+
+            };
+
+            if (inputs.customer) {
+                args.customer = inputs.customer;
+            }
+
+
+            // Prevent repeated submission
+
+            const unlock_controls = lock_controls();
+
+            submitButton.textContent = "Submitting...";
+
+
+            // Call Python submission API
+
+            frappe.call({
+
+                method:
+                    "eval.portal.ai_advisor.submit_ai_requirement",
+
+                type: "POST",
+
+                args: args,
+
+                freeze: true,
+
+                freeze_message:
+                    "Creating Laptop Requirement...",
+
+                callback: function (r) {
+
+                    if (
+                        r.exc ||
+                        !r.message ||
+                        !r.message.name
+                    ) {
+
+                        unlock_controls();
+
+                        frappe.msgprint(
+                            "Unable to confirm submission. Check My Requirements before retrying."
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Clear selected configuration
+
+                    selectedRecommendation = null;
+
+                    recommendationInputs = null;
+
+                    submitButton.hidden = true;
+
+
+                    // Display created requirement
+
+                    selection.textContent =
+                        "Requirement Created: " +
+                        r.message.name;
+
+
+                    // Success notification
+
+                    frappe.show_alert({
+
+                        message:
+                            "Laptop Requirement submitted successfully.",
+
+                        indicator: "green"
+
+                    });
+
+
+                    // Redirect to existing requirements page
+
+                    window.location.href =
+                        "/abc-portal/requirements";
+
+                },
+
+                error: function () {
+
+                    unlock_controls();
+
+                    frappe.msgprint(
+                        "Unable to confirm submission. Check My Requirements before retrying."
+                    );
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}
