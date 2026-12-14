@@ -1,4 +1,6 @@
-from eval.portal.customer import setup_context
+import frappe
+
+from eval.portal.customer import get_customers
 
 no_cache = 1
 sitemap = 0
@@ -6,10 +8,12 @@ sitemap = 0
 
 def get_context(context):
 
-    setup_context(
-        context,
-        "Submit Custom Requirement",
-        "requirement"
+    get_customers()
+
+    context.no_cache = 1
+
+    frappe.local.flags.redirect_location = (
+        "/abc-portal/ai-advisor"
     )
 
-    return context
+    raise frappe.Redirect
