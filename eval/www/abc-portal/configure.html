@@ -1,0 +1,439 @@
+{% extends "templates/abc_portal/base.html" %}
+
+{% block portal_content %}
+
+<h1>Configure Your Laptop</h1>
+
+<p>
+    Select the laptop specifications required
+    for your organization.
+</p>
+
+<div class="abc-panel">
+
+    <form id="configuration-form">
+
+        <div class="row">
+
+            {% for attribute, values in attributes.items() %}
+
+            <div class="col-md-6 mb-3">
+
+                <label>{{ attribute | e }}</label>
+
+                <select class="form-control specification" data-attribute="{{ attribute | e }}" required>
+
+                    <option value="">
+                        Select {{ attribute | e }}
+                    </option>
+
+                    {% for value in values %}
+
+                    <option value="{{ value | e }}">
+                        {{ value | e }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            {% endfor %}
+
+
+            <div class="col-md-6 mb-3">
+
+                <label>Required Quantity</label>
+
+                <input type="number" id="quantity" class="form-control" min="1" step="1" value="1" required>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- Configuration Summary -->
+
+<div class="abc-panel">
+
+    <h3>Configuration Summary</h3>
+
+    <h4 id="product-name">
+        Select your specifications
+    </h4>
+
+    <p id="configuration-status"></p>
+
+    <p id="product-code"></p>
+
+    <hr>
+
+    <button type="button" id="request-quotation" class="btn btn-primary" disabled>
+        Request Quotation
+    </button>
+
+    <button type="reset" form="configuration-form" class="btn btn-secondary">
+        Reset
+    </button>
+
+    <p id="submission-message" class="mt-3"></p>
+
+</div>
+
+
+<!-- Python data to JSON -->
+
+<script type="application/json" id="variant-data">
+    {{ variants | tojson }}
+</script>
+
+
+<script>
+
+    // 1. Get laptop variants
+
+    const variants = JSON.parse(
+        document.getElementById("variant-data").textContent
+    );
+
+
+    // 2. DOM references
+
+    const selects = document.querySelectorAll(
+        ".specification"
+    );
+
+    const form = document.getElementById(
+        "configuration-form"
+    );
+
+    const productName = document.getElementById(
+        "product-name"
+    );
+
+    const productCode = document.getElementById(
+        "product-code"
+    );
+
+    const status = document.getElementById(
+        "configuration-status"
+    );
+
+    const requestButton = document.getElementById(
+        "request-quotation"
+    );
+
+    const quantityInput = document.getElementById(
+        "quantity"
+    );
+
+    const submissionMessage = document.getElementById(
+        "submission-message"
+    );
+
+    let isSubmitting = false;
+
+
+    // 3. Get selected specifications
+
+    function get_selected_specifications() {
+
+        const selected = {};
+
+        for (const field of selects) {
+
+            selected[field.dataset.attribute] =
+                field.value;
+
+        }
+
+        return selected;
+
+    }
+
+
+    // 4. Match existing laptop variant
+
+    function match_variant() {
+
+        const selected = get_selected_specifications();
+
+        const completed = selects.length > 0 &&
+            Object.values(selected).every(
+                value => value !== ""
+            );
+
+        requestButton.disabled =
+            !completed ||
+            !quantityInput.checkValidity() ||
+            isSubmitting;
+
+        productCode.textContent = "";
+
+
+        // Incomplete configuration
+
+        if (!completed) {
+
+            productName.textContent =
+                "Select your specifications";
+
+            status.textContent =
+                "Please select all laptop specifications.";
+
+            status.style.color = "gray";
+
+            return;
+
+        }
+
+
+        // Find matching variant
+
+        const matched = variants.find(variant => {
+
+            return Object.keys(selected).every(attribute => {
+
+                return variant.specifications[attribute]
+                    === selected[attribute];
+
+            });
+
+        });
+
+
+        // Existing configuration
+
+        if (matched) {
+
+            productName.textContent =
+                matched.item_name;
+
+            productCode.textContent =
+                "Item Code: " + matched.item_code;
+
+            status.textContent =
+                "Matching laptop configuration available.";
+
+            status.style.color = "green";
+
+        } else {
+
+            // Custom configuration
+
+            productName.textContent =
+                "Custom Laptop Configuration";
+
+            status.textContent =
+                "No existing variant matches. " +
+                "This configuration requires technical review.";
+
+            status.style.color = "orange";
+
+        }
+
+    }
+
+
+    // 5. Submit Laptop Requirement
+
+    async function submit_requirement() {
+
+        if (isSubmitting || !form.reportValidity()) {
+
+            return;
+
+        }
+
+        const specifications =
+            get_selected_specifications();
+
+        const quantity = Number(quantityInput.value);
+
+
+        // Validate specifications
+
+        if (
+            selects.length === 0 ||
+            Object.values(specifications).some(
+                value => value === ""
+            )
+        ) {
+
+            submissionMessage.textContent =
+                "Please select all specifications.";
+
+            submissionMessage.style.color = "red";
+
+            return;
+
+        }
+
+
+        // Validate quantity
+
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+
+            submissionMessage.textContent =
+                "Please enter a valid quantity.";
+
+            submissionMessage.style.color = "red";
+
+            return;
+
+        }
+
+
+        // Disable button during submission
+
+        isSubmitting = true;
+
+        requestButton.disabled = true;
+
+        requestButton.textContent = "Submitting...";
+
+        submissionMessage.textContent = "";
+
+
+        try {
+
+            const response = await frappe.call({
+
+                method:
+                    "eval.portal.api.submit_laptop_requirement",
+
+                type: "POST",
+
+                args: {
+
+                    specifications: JSON.stringify(
+                        specifications
+                    ),
+
+                    quantity: quantity
+
+                }
+
+            });
+
+
+            if (response.message && response.message.name) {
+
+                const result = response.message;
+
+                submissionMessage.textContent =
+                    "Your laptop requirement " +
+                    result.name +
+                    " has been submitted successfully.";
+
+                submissionMessage.style.color = "green";
+
+
+                frappe.msgprint({
+
+                    title: "Requirement Submitted",
+
+                    indicator: "green",
+
+                    message:
+                        "Your laptop requirement has been " +
+                        "submitted successfully. " +
+                        "Our sales team will review your request."
+
+                });
+
+
+                // Reset form after successful submission
+
+                form.reset();
+
+            } else {
+
+                throw new Error(
+                    "Invalid response from server"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            submissionMessage.textContent =
+                "Unable to submit your requirement. " +
+                "Please check the error and try again.";
+
+            submissionMessage.style.color = "red";
+
+        } finally {
+
+            isSubmitting = false;
+
+            requestButton.textContent =
+                "Request Quotation";
+
+            match_variant();
+
+        }
+
+    }
+
+
+    // 6. Specification change event
+
+    selects.forEach(field => {
+
+        field.addEventListener(
+            "change",
+            match_variant
+        );
+
+    });
+
+
+    // 7. Quantity change event
+
+    quantityInput.addEventListener(
+        "input",
+        match_variant
+    );
+
+
+    // 8. Request Quotation button event
+
+    requestButton.addEventListener(
+        "click",
+        submit_requirement
+    );
+
+
+    // 9. Reset event
+
+    form.addEventListener("reset", () => {
+
+        setTimeout(match_variant, 0);
+
+    });
+
+
+    // 10. Prevent normal HTML form submission
+
+    form.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+    });
+
+
+    // 11. Initial execution
+
+    match_variant();
+
+</script>
+
+{% endblock %}

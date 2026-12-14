@@ -1,0 +1,27 @@
+{% extends "templates/abc_portal/base.html" %}
+{% block portal_content %}
+<h1>My Deliveries</h1>
+<p>Track submitted deliveries and individual laptop serial numbers.</p>
+<div class="abc-cards"><div class="abc-card"><h2>{{ total_deliveries }}</h2><p>Delivery Notes</p></div></div>
+{% for delivery in deliveries %}
+<div class="abc-panel">
+    <div class="d-flex justify-content-between align-items-center flex-wrap"><h4>{{ delivery.name | e }}</h4><strong>{{ delivery.status | e }}</strong></div>
+    <p>{{ delivery.customer | e }} · Posting Date: {{ delivery.posting_date }}</p>
+    {% for item in delivery["items"] %}
+    <div class="abc-delivery-item">
+        <strong>{{ item.item_name | e }}</strong><p>{{ item.item_code | e }} · {{ item.qty }} {{ item.uom | e }}</p>
+        {% if item.against_sales_order %}<p>Sales Order: {{ item.against_sales_order | e }}</p>{% endif %}
+        {% if item.serial_numbers %}
+        <details><summary>Serial numbers ({{ item.serial_numbers | length }})</summary>
+            <div class="abc-serials mt-2">{% for serial in item.serial_numbers %}<span>{{ serial | e }}</span>{% endfor %}</div>
+        </details>
+        {% else %}<small class="text-muted">No serial numbers available for this item.</small>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="abc-panel text-center"><h4>No Deliveries Found</h4><p>Delivery details will appear after submission by our logistics team.</p><a href="/abc-portal/orders" class="btn btn-primary">My Orders</a></div>
+{% endfor %}
+{% if deliveries %}<small>Showing up to 50 recent outward deliveries. Returns are excluded; order delivery progress reflects ERPNext's recorded quantities.</small>{% endif %}
+<style>.abc-delivery-item{padding:14px 0;border-top:1px solid #e1e6eb}.abc-serials{display:flex;flex-wrap:wrap;gap:8px}.abc-serials span{background:#f3f5f7;padding:5px 10px;border-radius:5px;color:#0b1f3a;overflow-wrap:anywhere}</style>
+{% endblock %}

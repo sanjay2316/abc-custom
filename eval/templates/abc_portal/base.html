@@ -1,0 +1,90 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+
+{{ super() }}
+
+<link rel="stylesheet" href="/assets/eval/css/abc_portal.css">
+
+{% endblock %}
+
+
+{% block navbar %}
+
+<header class="abc-navbar">
+
+    <div class="abc-brand">
+
+        <h2>ABC GROUP</h2>
+
+        <small>A Better Computer</small>
+
+    </div>
+
+    <div class="abc-user">
+
+        <span>{{ customer_name | default("") | e }}</span>
+
+        <a href="/me">My Account</a>
+
+    </div>
+
+</header>
+
+{% endblock %}
+
+
+{% block page_content %}
+
+<div class="abc-portal">
+
+    <aside class="abc-sidebar">
+
+        <h5>Customer Portal</h5>
+
+        {% set menu = [
+        ("dashboard", "Dashboard", "/abc-portal"),
+        ("configure", "Configure Laptop", "/abc-portal/configure"),
+        ("requirement", "Submit Requirement", "/abc-portal/requirement"),
+        ("requirements", "My Requirements", "/abc-portal/requirements"),
+        ("quotations", "My Quotations", "/abc-portal/quotations"),
+        ("orders", "My Orders", "/abc-portal/orders"),
+        ("deliveries", "My Deliveries", "/abc-portal/deliveries")
+        ] %}
+
+
+        {% for key, label, url in menu %}
+
+        <a href="{{ url }}" class="{% if active_page == key %}active{% endif %}">
+
+            {{ label }}
+
+        </a>
+
+        {% endfor %}
+
+    </aside>
+
+
+    <main class="abc-content">
+
+        {% block portal_content %}
+
+        {% endblock %}
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block footer %}
+
+<footer class="abc-footer">
+
+    ABC Group | A Better Computer
+
+</footer>
+
+{% endblock %}

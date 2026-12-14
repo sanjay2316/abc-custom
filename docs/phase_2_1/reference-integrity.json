@@ -1,0 +1,9 @@
+{
+  "source_bench": "/home/sanjayh/frappe16-bench-new",
+  "source_site": "site1.local",
+  "method": "Selected standard master definitions recovered again through a read-only transaction after target execution",
+  "before_sha256": "f852c8c66cc9c03b8cb4c4e5004478be191afcc28628c1a4d974ff1e2b041870",
+  "after_sha256": "f852c8c66cc9c03b8cb4c4e5004478be191afcc28628c1a4d974ff1e2b041870",
+  "identical": true,
+  "scope": "Recovered master fields and child rows; not a complete reference database hash"
+}

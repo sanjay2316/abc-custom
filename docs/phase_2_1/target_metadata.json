@@ -1,0 +1,549 @@
+{
+  "Brand": {
+    "autoname": "field:brand",
+    "required": [
+      "brand"
+    ],
+    "links": {
+      "brand_defaults": "Item Default"
+    }
+  },
+  "Tax Category": {
+    "autoname": "field:title",
+    "required": [
+      "title"
+    ],
+    "links": {}
+  },
+  "Company": {
+    "autoname": "field:company_name",
+    "required": [
+      "company_name",
+      "abbr",
+      "default_currency",
+      "country",
+      "valuation_method"
+    ],
+    "links": {
+      "default_currency": "Currency",
+      "country": "Country",
+      "default_holiday_list": "Holiday List",
+      "default_letter_head": "Letter Head",
+      "parent_company": "Company",
+      "reporting_currency": "Currency",
+      "existing_company": "Company",
+      "default_bank_account": "Account",
+      "default_cash_account": "Account",
+      "default_receivable_account": "Account",
+      "default_payable_account": "Account",
+      "write_off_account": "Account",
+      "unrealized_profit_loss_account": "Account",
+      "default_expense_account": "Account",
+      "default_income_account": "Account",
+      "default_discount_account": "Account",
+      "payment_terms": "Payment Terms Template",
+      "cost_center": "Cost Center",
+      "default_finance_book": "Finance Book",
+      "exchange_gain_loss_account": "Account",
+      "unrealized_exchange_gain_loss_account": "Account",
+      "round_off_account": "Account",
+      "round_off_cost_center": "Cost Center",
+      "round_off_for_opening": "Account",
+      "default_deferred_revenue_account": "Account",
+      "default_deferred_expense_account": "Account",
+      "default_advance_received_account": "Account",
+      "default_advance_paid_account": "Account",
+      "exception_budget_approver_role": "Role",
+      "accumulated_depreciation_account": "Account",
+      "depreciation_expense_account": "Account",
+      "disposal_account": "Account",
+      "depreciation_cost_center": "Cost Center",
+      "capital_work_in_progress_account": "Account",
+      "asset_received_but_not_billed": "Account",
+      "role_allowed_for_frozen_entries": "Role",
+      "default_buying_terms": "Terms and Conditions",
+      "default_selling_terms": "Terms and Conditions",
+      "default_sales_contact": "Contact",
+      "purchase_expense_account": "Account",
+      "service_expense_account": "Account",
+      "purchase_expense_contra_account": "Account",
+      "expenses_added_to_stock_account": "Account",
+      "expenses_added_to_stock_contra_account": "Account",
+      "default_inventory_account": "Account",
+      "stock_adjustment_account": "Account",
+      "default_purchase_price_variance_account": "Account",
+      "default_manufacturing_variance_account": "Account",
+      "stock_received_but_not_billed": "Account",
+      "default_provisional_account": "Account",
+      "default_operating_cost_account": "Account",
+      "default_warehouse": "Warehouse",
+      "sample_retention_warehouse": "Warehouse",
+      "default_in_transit_warehouse": "Warehouse",
+      "default_warehouse_for_sales_return": "Warehouse",
+      "default_wip_warehouse": "Warehouse",
+      "default_fg_warehouse": "Warehouse",
+      "default_scrap_warehouse": "Warehouse"
+    }
+  },
+  "Fiscal Year": {
+    "autoname": "field:year",
+    "required": [
+      "year",
+      "year_start_date",
+      "year_end_date"
+    ],
+    "links": {
+      "companies": "Fiscal Year Company"
+    }
+  },
+  "Account": {
+    "autoname": null,
+    "required": [
+      "account_name",
+      "company",
+      "parent_account"
+    ],
+    "links": {
+      "company": "Company",
+      "account_currency": "Currency",
+      "parent_account": "Account",
+      "account_category": "Account Category"
+    }
+  },
+  "Cost Center": {
+    "autoname": null,
+    "required": [
+      "cost_center_name",
+      "parent_cost_center",
+      "company"
+    ],
+    "links": {
+      "parent_cost_center": "Cost Center",
+      "company": "Company",
+      "old_parent": "Cost Center"
+    }
+  },
+  "Warehouse": {
+    "autoname": null,
+    "required": [
+      "warehouse_name",
+      "company"
+    ],
+    "links": {
+      "company": "Company",
+      "account": "Account",
+      "parent_warehouse": "Warehouse",
+      "customer": "Customer",
+      "warehouse_type": "Warehouse Type",
+      "default_in_transit_warehouse": "Warehouse",
+      "old_parent": "Warehouse"
+    }
+  },
+  "Warehouse Type": {
+    "autoname": "Prompt",
+    "required": [],
+    "links": {}
+  },
+  "Department": {
+    "autoname": null,
+    "required": [
+      "department_name",
+      "company"
+    ],
+    "links": {
+      "parent_department": "Department",
+      "company": "Company"
+    }
+  },
+  "Holiday List": {
+    "autoname": "field:holiday_list_name",
+    "required": [
+      "holiday_list_name",
+      "from_date",
+      "to_date"
+    ],
+    "links": {
+      "holidays": "Holiday"
+    }
+  },
+  "Item Group": {
+    "autoname": "field:item_group_name",
+    "required": [
+      "item_group_name"
+    ],
+    "links": {
+      "parent_item_group": "Item Group",
+      "item_group_defaults": "Item Default",
+      "taxes": "Item Tax",
+      "old_parent": "Item Group"
+    }
+  },
+  "UOM": {
+    "autoname": "field:uom_name",
+    "required": [
+      "uom_name"
+    ],
+    "links": {
+      "category": "UOM Category"
+    }
+  },
+  "Item Attribute": {
+    "autoname": "field:attribute_name",
+    "required": [
+      "attribute_name"
+    ],
+    "links": {
+      "item_attribute_values": "Item Attribute Value"
+    }
+  },
+  "Item": {
+    "autoname": "field:item_code",
+    "required": [
+      "item_code",
+      "item_group",
+      "stock_uom"
+    ],
+    "links": {
+      "item_group": "Item Group",
+      "stock_uom": "UOM",
+      "asset_category": "Asset Category",
+      "allowed_companies": "Company Restriction",
+      "brand": "Brand",
+      "item_defaults": "Item Default",
+      "uoms": "UOM Conversion Detail",
+      "taxes": "Item Tax",
+      "purchase_tax_withholding_category": "Tax Withholding Category",
+      "sales_tax_withholding_category": "Tax Withholding Category",
+      "weight_uom": "UOM",
+      "barcodes": "Item Barcode",
+      "reorder_levels": "Item Reorder",
+      "variant_of": "Item",
+      "attributes": "Item Variant Attribute",
+      "purchase_uom": "UOM",
+      "supplier_items": "Item Supplier",
+      "country_of_origin": "Country",
+      "customs_tariff_number": "Customs Tariff Number",
+      "sales_uom": "UOM",
+      "customer_items": "Item Customer Detail",
+      "default_bom": "BOM",
+      "default_item_manufacturer": "Manufacturer",
+      "quality_inspection_template": "Quality Inspection Template"
+    }
+  },
+  "Operation": {
+    "autoname": "Prompt",
+    "required": [],
+    "links": {
+      "workstation": "Workstation",
+      "quality_inspection_template": "Quality Inspection Template",
+      "sub_operations": "Sub Operation"
+    }
+  },
+  "Workstation": {
+    "autoname": "field:workstation_name",
+    "required": [
+      "workstation_name",
+      "production_capacity"
+    ],
+    "links": {
+      "workstation_type": "Workstation Type",
+      "plant_floor": "Plant Floor",
+      "warehouse": "Warehouse",
+      "workstation_costs": "Workstation Cost",
+      "holiday_list": "Holiday List",
+      "working_hours": "Workstation Working Hour"
+    }
+  },
+  "Workstation Type": {
+    "autoname": "field:workstation_type",
+    "required": [
+      "workstation_type"
+    ],
+    "links": {
+      "workstation_costs": "Workstation Cost"
+    }
+  },
+  "Workstation Operating Component": {
+    "autoname": "field:component_name",
+    "required": [
+      "component_name"
+    ],
+    "links": {
+      "accounts": "Workstation Operating Component Account"
+    }
+  },
+  "Routing": {
+    "autoname": "field:routing_name",
+    "required": [],
+    "links": {
+      "operations": "BOM Operation"
+    }
+  },
+  "BOM": {
+    "autoname": null,
+    "required": [
+      "company",
+      "item",
+      "quantity",
+      "items",
+      "currency",
+      "conversion_rate"
+    ],
+    "links": {
+      "company": "Company",
+      "item": "Item",
+      "uom": "UOM",
+      "routing": "Routing",
+      "operations": "BOM Operation",
+      "items": "BOM Item",
+      "secondary_items": "BOM Secondary Item",
+      "quality_inspection_template": "Quality Inspection Template",
+      "default_source_warehouse": "Warehouse",
+      "default_target_warehouse": "Warehouse",
+      "buying_price_list": "Price List",
+      "price_list_currency": "Currency",
+      "currency": "Currency",
+      "project": "Project",
+      "exploded_items": "BOM Explosion Item",
+      "bom_creator": "BOM Creator",
+      "amended_from": "BOM"
+    }
+  },
+  "Supplier Group": {
+    "autoname": "field:supplier_group_name",
+    "required": [
+      "supplier_group_name"
+    ],
+    "links": {
+      "parent_supplier_group": "Supplier Group",
+      "payment_terms": "Payment Terms Template",
+      "accounts": "Party Account",
+      "old_parent": "Supplier Group"
+    }
+  },
+  "Customer Group": {
+    "autoname": "field:customer_group_name",
+    "required": [
+      "customer_group_name"
+    ],
+    "links": {
+      "parent_customer_group": "Customer Group",
+      "default_price_list": "Price List",
+      "payment_terms": "Payment Terms Template",
+      "old_parent": "Customer Group",
+      "accounts": "Party Account",
+      "credit_limits": "Customer Credit Limit"
+    }
+  },
+  "Territory": {
+    "autoname": "field:territory_name",
+    "required": [
+      "territory_name"
+    ],
+    "links": {
+      "parent_territory": "Territory",
+      "territory_manager": "Sales Person",
+      "old_parent": "Territory",
+      "targets": "Target Detail"
+    }
+  },
+  "Supplier": {
+    "autoname": "naming_series:",
+    "required": [
+      "supplier_name",
+      "supplier_type"
+    ],
+    "links": {
+      "gender": "Gender",
+      "supplier_group": "Supplier Group",
+      "country": "Country",
+      "default_currency": "Currency",
+      "default_bank_account": "Bank Account",
+      "default_price_list": "Price List",
+      "payment_terms": "Payment Terms Template",
+      "supplier_primary_address": "Address",
+      "supplier_primary_contact": "Contact",
+      "accounts": "Party Account",
+      "represents_company": "Company",
+      "companies": "Allowed To Transact With",
+      "tax_category": "Tax Category",
+      "tax_withholding_category": "Tax Withholding Category",
+      "tax_withholding_group": "Tax Withholding Group",
+      "allowed_companies": "Company Restriction",
+      "portal_users": "Portal User",
+      "language": "Language",
+      "customer_numbers": "Customer Number At Supplier"
+    }
+  },
+  "Customer": {
+    "autoname": "naming_series:",
+    "required": [
+      "customer_name",
+      "customer_type"
+    ],
+    "links": {
+      "gender": "Gender",
+      "customer_group": "Customer Group",
+      "territory": "Territory",
+      "default_currency": "Currency",
+      "default_bank_account": "Bank Account",
+      "default_price_list": "Price List",
+      "payment_terms": "Payment Terms Template",
+      "loyalty_program": "Loyalty Program",
+      "customer_primary_address": "Address",
+      "customer_primary_contact": "Contact",
+      "accounts": "Party Account",
+      "credit_limits": "Customer Credit Limit",
+      "represents_company": "Company",
+      "companies": "Allowed To Transact With",
+      "tax_category": "Tax Category",
+      "tax_withholding_group": "Tax Withholding Group",
+      "tax_withholding_category": "Tax Withholding Category",
+      "allowed_companies": "Company Restriction",
+      "account_manager": "User",
+      "sales_team": "Sales Team",
+      "default_sales_partner": "Sales Partner",
+      "portal_users": "Portal User",
+      "lead_name": "Lead",
+      "opportunity_name": "Opportunity",
+      "prospect_name": "Prospect",
+      "market_segment": "Market Segment",
+      "industry": "Industry Type",
+      "language": "Language",
+      "supplier_numbers": "Supplier Number At Customer"
+    }
+  },
+  "Address": {
+    "autoname": null,
+    "required": [
+      "address_type",
+      "address_line1",
+      "city",
+      "country"
+    ],
+    "links": {
+      "country": "Country",
+      "tax_category": "Tax Category",
+      "links": "Dynamic Link"
+    }
+  },
+  "Contact": {
+    "autoname": null,
+    "required": [],
+    "links": {
+      "user": "User",
+      "address": "Address",
+      "salutation": "Salutation",
+      "gender": "Gender",
+      "google_contacts": "Google Contacts",
+      "email_ids": "Contact Email",
+      "phone_nos": "Contact Phone",
+      "links": "Dynamic Link"
+    }
+  },
+  "Payment Term": {
+    "autoname": "field:payment_term_name",
+    "required": [],
+    "links": {
+      "mode_of_payment": "Mode of Payment"
+    }
+  },
+  "Payment Terms Template": {
+    "autoname": "field:template_name",
+    "required": [
+      "terms"
+    ],
+    "links": {
+      "terms": "Payment Terms Template Detail"
+    }
+  },
+  "Terms and Conditions": {
+    "autoname": "field:title",
+    "required": [
+      "title"
+    ],
+    "links": {}
+  },
+  "Price List": {
+    "autoname": "field:price_list_name",
+    "required": [
+      "price_list_name",
+      "currency"
+    ],
+    "links": {
+      "currency": "Currency",
+      "countries": "Price List Country"
+    }
+  },
+  "Item Price": {
+    "autoname": "hash",
+    "required": [
+      "item_code",
+      "uom",
+      "price_list",
+      "price_list_rate"
+    ],
+    "links": {
+      "item_code": "Item",
+      "uom": "UOM",
+      "brand": "Brand",
+      "price_list": "Price List",
+      "customer": "Customer",
+      "supplier": "Supplier",
+      "batch_no": "Batch",
+      "currency": "Currency"
+    }
+  },
+  "Quality Inspection Parameter": {
+    "autoname": "field:parameter",
+    "required": [
+      "parameter"
+    ],
+    "links": {
+      "parameter_group": "Quality Inspection Parameter Group"
+    }
+  },
+  "Quality Inspection Template": {
+    "autoname": "field:quality_inspection_template_name",
+    "required": [
+      "quality_inspection_template_name",
+      "item_quality_inspection_parameter"
+    ],
+    "links": {
+      "item_quality_inspection_parameter": "Item Quality Inspection Parameter"
+    }
+  },
+  "Role Profile": {
+    "autoname": "role_profile",
+    "required": [
+      "role_profile"
+    ],
+    "links": {
+      "roles": "Has Role"
+    }
+  },
+  "Sales Taxes and Charges Template": {
+    "autoname": null,
+    "required": [
+      "title",
+      "company"
+    ],
+    "links": {
+      "company": "Company",
+      "tax_category": "Tax Category",
+      "taxes": "Sales Taxes and Charges"
+    }
+  },
+  "Purchase Taxes and Charges Template": {
+    "autoname": null,
+    "required": [
+      "title",
+      "company"
+    ],
+    "links": {
+      "company": "Company",
+      "tax_category": "Tax Category",
+      "taxes": "Purchase Taxes and Charges"
+    }
+  }
+}

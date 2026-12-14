@@ -1,0 +1,261 @@
+{% extends "templates/abc_portal/base.html" %}
+
+{% block portal_content %}
+
+<h1>My Requirements</h1>
+
+<p>Track your submitted laptop requirements and review status.</p>
+
+<!-- Summary Cards -->
+
+<div class="abc-cards">
+
+    <div class="abc-card">
+        <h2>{{ total_requirements }}</h2>
+        <p>Total Requirements</p>
+    </div>
+
+    <div class="abc-card">
+        <h2 style="color: orange;">
+            {{ pending_requirements }}
+        </h2>
+        <p>Pending Review</p>
+    </div>
+
+    <div class="abc-card">
+        <h2 style="color: green;">
+            {{ approved_requirements }}
+        </h2>
+        <p>Approved</p>
+    </div>
+
+    <div class="abc-card">
+        <h2>{{ quoted_requirements }}</h2>
+        <p>Quoted</p>
+    </div>
+
+</div>
+
+
+<!-- Action Buttons -->
+
+<div class="abc-panel">
+
+    <a href="/abc-portal/configure" class="btn btn-primary">
+
+        Configure Laptop
+
+    </a>
+
+    <a href="/abc-portal/requirement" class="btn btn-secondary">
+
+        Submit New Requirement
+
+    </a>
+
+</div>
+
+
+<!-- Requirements List -->
+
+<div class="abc-panel">
+
+    <h3>Submitted Requirements</h3>
+
+    <hr>
+
+    {% for requirement in requirements %}
+
+    <div class="requirement-card">
+
+        <div class="requirement-header">
+
+            <strong>{{ requirement.name | e }}</strong>
+
+            <span class="requirement-status
+
+                {% if requirement.status == 'Pending Review' %}
+                    status-pending
+
+                {% elif requirement.status == 'Under Review' %}
+                    status-review
+
+                {% elif requirement.status == 'Approved' %}
+                    status-approved
+
+                {% elif requirement.status == 'Quoted' %}
+                    status-quoted
+
+                {% elif requirement.status == 'Rejected' %}
+                    status-rejected
+
+                {% endif %}">
+
+                {{ requirement.status | e }}
+
+            </span>
+
+        </div>
+
+        <h4>
+            {{ requirement.requirement_title | e }}
+        </h4>
+
+        <p>
+            {{ requirement.requirement_type | e }}
+        </p>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <small>Customer</small>
+
+                <p>{{ requirement.customer | e }}</p>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <small>Requirement Date</small>
+
+                <p>{{ requirement.requirement_date }}</p>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <small>Quantity</small>
+
+                <p>{{ requirement.quantity }} Laptops</p>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <small>Matched Item</small>
+
+                <p>
+                    {{ (requirement.matched_item or "Not Assigned") | e }}
+                </p>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <small>Budget Per Laptop</small>
+
+                <p>
+                    {% if requirement.budget_per_laptop %}
+
+                    ₹{{ "{:,.2f}".format(requirement.budget_per_laptop) }}
+
+                    {% else %}
+
+                    Not Specified
+
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center p-4">
+
+        <h4>No Requirements Found</h4>
+
+        <p>
+            You have not submitted any laptop requirements yet.
+        </p>
+
+        <a href="/abc-portal/configure" class="btn btn-primary">
+
+            Configure Your First Laptop
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+    {% if requirements %}
+
+    <small>Showing up to 50 recent requirements.</small>
+
+    {% endif %}
+
+</div>
+
+
+<style>
+    .requirement-card {
+        border: 1px solid #e1e6eb;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        background: white;
+    }
+
+    .requirement-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        gap: 10px;
+    }
+
+    .requirement-card h4 {
+        color: #0b1f3a;
+        font-weight: 600;
+    }
+
+    .requirement-card small {
+        color: #64748b;
+    }
+
+    .requirement-card p {
+        margin-top: 5px;
+        margin-bottom: 0;
+    }
+
+    .requirement-status {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-review {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-approved {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-quoted {
+        background: #ccfbf1;
+        color: #0f766e;
+    }
+
+    .status-rejected {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+</style>
+
+{% endblock %}

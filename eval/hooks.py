@@ -171,6 +171,15 @@ role_home_page = {
 # 		"on_trash": "method"
 # 	}
 # }
+doc_events = {
+    "Quotation": {
+        "validate": "eval.portal.quotation.validate_quotation",
+        "on_update": "eval.portal.quotation.link_quotation",
+        "on_submit": "eval.portal.quotation.submit_quotation",
+        "on_cancel": "eval.portal.quotation.unlink_quotation",
+        "on_trash": "eval.portal.quotation.unlink_quotation"
+    }
+}
 # Scheduled Tasks
 # ---------------
 
@@ -283,3 +292,36 @@ role_home_page = {
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# BEGIN ABC PHASE 2 REMAINING HOOKS
+# Append this block to eval/hooks.py, after all existing hook definitions.
+# Existing Phase 1 and other event handlers are preserved.
+doc_events = globals().get("doc_events") or {}
+for _abc_dt, _abc_events in {
+    "Sales Order": {
+        "validate": "eval.portal.sales_order.validate_sales_order",
+        "before_update_after_submit": "eval.portal.sales_order.validate_sales_order",
+    },
+    "Quotation": {
+        "before_update_after_submit": "eval.portal.sales_order.protect_response",
+    },
+    "Work Order": {
+        "before_submit": "eval.portal.sales_order.validate_work_order",
+    },
+}.items():
+    _abc_target = doc_events.setdefault(_abc_dt, {})
+    for _abc_event, _abc_handler in _abc_events.items():
+        _abc_old = _abc_target.get(_abc_event)
+        _abc_handlers = [_abc_old] if isinstance(_abc_old, str) else list(_abc_old or [])
+        if _abc_handler not in _abc_handlers:
+            _abc_handlers.append(_abc_handler)
+        _abc_target[_abc_event] = _abc_handlers
+
+doctype_js = globals().get("doctype_js") or {}
+_abc_old_js = doctype_js.get("Sales Order")
+_abc_js = [_abc_old_js] if isinstance(_abc_old_js, str) else list(_abc_old_js or [])
+if "public/js/abc_sales_order.js" not in _abc_js:
+    _abc_js.append("public/js/abc_sales_order.js")
+doctype_js["Sales Order"] = _abc_js
+# END ABC PHASE 2 REMAINING HOOKS

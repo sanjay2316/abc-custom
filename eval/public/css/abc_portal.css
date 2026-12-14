@@ -1,0 +1,161 @@
+:root {
+    --abc-primary: #0b1f3a;
+    --abc-secondary: #00a3a1;
+    --abc-background: #f3f5f7;
+}
+
+/* Navbar */
+
+.abc-navbar {
+    background: var(--abc-primary);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.abc-brand h2 {
+    color: white;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.abc-brand small {
+    color: #b5c7d9;
+}
+
+.abc-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.abc-user a {
+    color: white;
+}
+
+/* Main Layout */
+
+.abc-portal {
+    display: flex;
+    min-height: 80vh;
+    background: var(--abc-background);
+}
+
+/* Sidebar */
+
+.abc-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--abc-primary);
+    padding: 25px 15px;
+}
+
+.abc-sidebar h5 {
+    color: white;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.abc-sidebar a {
+    display: block;
+    color: #dce5ef;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.abc-sidebar a:hover,
+.abc-sidebar a.active {
+    background: var(--abc-secondary);
+    color: white;
+}
+
+/* Main Content */
+
+.abc-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    color: var(--abc-primary);
+}
+
+.abc-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Dashboard Cards */
+
+.abc-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.abc-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e1e6eb;
+    border-radius: 10px;
+}
+
+.abc-card h2 {
+    color: var(--abc-secondary);
+    font-size: 32px;
+}
+
+.abc-card p {
+    margin: 0;
+}
+
+/* Content Panel */
+
+.abc-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e1e6eb;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+
+.abc-footer {
+    background: var(--abc-primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+    .abc-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .abc-portal {
+        flex-direction: column;
+    }
+
+    .abc-sidebar {
+        width: 100%;
+    }
+
+    .abc-content {
+        padding: 15px;
+    }
+
+    .abc-navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}

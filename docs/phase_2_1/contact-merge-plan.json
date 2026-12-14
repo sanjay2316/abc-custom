@@ -1,0 +1,104 @@
+{
+  "site": "frappe.finaleval",
+  "duplicate_contacts": [
+    {
+      "name": "ABC Components - Internal-ABC Components - Internal",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-ABC Components Pvt Ltd"
+      ]
+    },
+    {
+      "name": "ABC Displays - Internal-ABC Displays - Internal",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-ABC Displays Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Battery Systems Pvt Ltd-Demo Battery Systems Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Battery Systems Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Circuit Boards Pvt Ltd-Demo Circuit Boards Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Circuit Boards Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Display Parts Pvt Ltd-Demo Display Parts Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Display Parts Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Electronic Parts Pvt Ltd-Demo Electronic Parts Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Electronic Parts Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Laptop Accessories Pvt Ltd-Demo Laptop Accessories Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Laptop Accessories Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo LCD Panels Pvt Ltd-Demo LCD Panels Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo LCD Panels Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Memory Modules Pvt Ltd-Demo Memory Modules Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Memory Modules Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Office-ABC Electronics - Internal",
+      "first_name": "Demo Office",
+      "same_party_and_email_as": [
+        "Demo Office-A Better Computer"
+      ]
+    },
+    {
+      "name": "Demo Packaging Materials Pvt Ltd-Demo Packaging Materials Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Packaging Materials Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Silicon Processors Pvt Ltd-Demo Silicon Processors Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Silicon Processors Pvt Ltd"
+      ]
+    },
+    {
+      "name": "Demo Storage Modules Pvt Ltd-Demo Storage Modules Pvt Ltd",
+      "first_name": null,
+      "same_party_and_email_as": [
+        "Demo Office-Demo Storage Modules Pvt Ltd"
+      ]
+    }
+  ],
+  "protected_baseline_contacts": [
+    "PH",
+    "PU -1",
+    "Purchase Master",
+    "Sanjay Test"
+  ],
+  "reason": "ERPNext supplier/customer controllers generated primary contacts before explicit source contacts were inserted.",
+  "proposal": "Merge each generated contact into its unique same-party/same-email reference contact using standard Frappe rename/merge."
+}

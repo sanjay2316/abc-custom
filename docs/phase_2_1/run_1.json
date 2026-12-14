@@ -1,0 +1,4606 @@
+{
+  "site": "frappe.finaleval",
+  "backup": "20261213_180932-frappe_finaleval",
+  "before": {
+    "Brand": 0,
+    "Tax Category": 0,
+    "Company": 1,
+    "Fiscal Year": 1,
+    "Account": 75,
+    "Cost Center": 2,
+    "Warehouse": 5,
+    "Warehouse Type": 1,
+    "Department": 14,
+    "Holiday List": 0,
+    "Item Group": 6,
+    "UOM": 239,
+    "Item Attribute": 2,
+    "Item": 1,
+    "Operation": 1,
+    "Workstation": 0,
+    "Workstation Type": 0,
+    "Workstation Operating Component": 4,
+    "Routing": 0,
+    "BOM": 0,
+    "Supplier Group": 8,
+    "Customer Group": 5,
+    "Territory": 3,
+    "Supplier": 1,
+    "Customer": 0,
+    "Address": 0,
+    "Contact": 4,
+    "Payment Term": 0,
+    "Payment Terms Template": 0,
+    "Terms and Conditions": 0,
+    "Price List": 2,
+    "Item Price": 1,
+    "Quality Inspection Parameter": 0,
+    "Quality Inspection Template": 0,
+    "Role Profile": 5,
+    "Sales Taxes and Charges Template": 0,
+    "Purchase Taxes and Charges Template": 0
+  },
+  "after": {
+    "Brand": 5,
+    "Tax Category": 5,
+    "Company": 3,
+    "Fiscal Year": 1,
+    "Account": 303,
+    "Cost Center": 27,
+    "Warehouse": 18,
+    "Warehouse Type": 1,
+    "Department": 46,
+    "Holiday List": 1,
+    "Item Group": 19,
+    "UOM": 240,
+    "Item Attribute": 9,
+    "Item": 56,
+    "Operation": 26,
+    "Workstation": 25,
+    "Workstation Type": 3,
+    "Workstation Operating Component": 7,
+    "Routing": 6,
+    "BOM": 16,
+    "Supplier Group": 19,
+    "Customer Group": 7,
+    "Territory": 3,
+    "Supplier": 13,
+    "Customer": 6,
+    "Address": 36,
+    "Contact": 35,
+    "Payment Term": 6,
+    "Payment Terms Template": 5,
+    "Terms and Conditions": 5,
+    "Price List": 3,
+    "Item Price": 81,
+    "Quality Inspection Parameter": 18,
+    "Quality Inspection Template": 7,
+    "Role Profile": 20,
+    "Sales Taxes and Charges Template": 12,
+    "Purchase Taxes and Charges Template": 12
+  },
+  "events": [
+    {
+      "doctype": "Holiday List",
+      "name": "ABC Demonstration Calendar 2026-2027",
+      "action": "created"
+    },
+    {
+      "doctype": "Fiscal Year",
+      "name": "2026-2027",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Terms and Conditions",
+      "name": "ABC Purchase Terms",
+      "action": "created"
+    },
+    {
+      "doctype": "Terms and Conditions",
+      "name": "ABC Sales Terms",
+      "action": "created"
+    },
+    {
+      "doctype": "Terms and Conditions",
+      "name": "ABC Warranty 12 Months",
+      "action": "created"
+    },
+    {
+      "doctype": "Terms and Conditions",
+      "name": "ABC Warranty 24 Months",
+      "action": "created"
+    },
+    {
+      "doctype": "Terms and Conditions",
+      "name": "ABC Warranty 36 Months",
+      "action": "created"
+    },
+    {
+      "doctype": "Warehouse Type",
+      "name": "Transit",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Company",
+      "name": "ABC Components Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Company",
+      "name": "ABC Displays Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Company",
+      "name": "A Better Computer",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Application of Funds (Assets) - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Application of Funds (Assets) - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Application of Funds (Assets) - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Income - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Income - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Income - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Source of Funds (Liabilities) - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Source of Funds (Liabilities) - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Source of Funds (Liabilities) - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Account - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Account - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Account - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Assets - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Assets - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Assets - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Liabilities - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Liabilities - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Current Liabilities - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Income - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Income - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Direct Income - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Fixed Assets - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Fixed Assets - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Fixed Assets - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Income - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Income - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Indirect Income - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Investments - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Investments - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Investments - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Accounts - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Accounts - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Accounts - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Payable - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Payable - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Payable - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Receivable - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Receivable - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accounts Receivable - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accumulated Depreciations - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accumulated Depreciations - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Accumulated Depreciations - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Administrative Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Administrative Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Administrative Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Accounts - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Accounts - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Accounts - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Buildings - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Buildings - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Buildings - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Equipment - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Equipment - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Capital Equipment - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash In Hand - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash In Hand - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash In Hand - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Commission on Sales - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Commission on Sales - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Commission on Sales - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Depreciation - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Depreciation - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Depreciation - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Duties and Taxes - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Duties and Taxes - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Duties and Taxes - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Electronic Equipment - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Electronic Equipment - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Electronic Equipment - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Entertainment Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Entertainment Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Entertainment Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Exchange Gain/Loss - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Exchange Gain/Loss - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Exchange Gain/Loss - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Freight and Forwarding Charges - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Freight and Forwarding Charges - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Freight and Forwarding Charges - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Furniture and Fixtures - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Furniture and Fixtures - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Furniture and Fixtures - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Gain/Loss on Asset Disposal - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Gain/Loss on Asset Disposal - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Gain/Loss on Asset Disposal - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "GST Expense - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "GST Expense - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "GST Expense - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Impairment - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Impairment - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Impairment - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Legal Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Legal Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Legal Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans (Liabilities) - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans (Liabilities) - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans (Liabilities) - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans and Advances (Assets) - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans and Advances (Assets) - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Loans and Advances (Assets) - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Electricity - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Electricity - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Electricity - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Labour - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Labour - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Labour - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Overheads - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Overheads - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Manufacturing Overheads - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Marketing Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Marketing Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Marketing Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Miscellaneous Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Miscellaneous Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Miscellaneous Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Equipment - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Equipment - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Equipment - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Maintenance Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Maintenance Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Maintenance Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Rent - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Rent - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Office Rent - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Plants and Machineries - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Plants and Machineries - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Plants and Machineries - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Postal Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Postal Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Postal Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Print and Stationery - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Print and Stationery - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Print and Stationery - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Reserves and Surplus - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Reserves and Surplus - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Reserves and Surplus - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Revaluation Surplus - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Revaluation Surplus - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Revaluation Surplus - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Rounded Off - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Rounded Off - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Rounded Off - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Salary - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Salary - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Salary - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Sales Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Securities and Deposits - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Securities and Deposits - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Securities and Deposits - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Service - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Service - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Service - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Shareholders Funds - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Shareholders Funds - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Shareholders Funds - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Assets - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Assets - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Assets - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Liabilities - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Liabilities - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Liabilities - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Tax Assets - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Tax Assets - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Tax Assets - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Telephone Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Telephone Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Telephone Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Opening - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Opening - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Temporary Opening - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Travel Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Travel Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Travel Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Utility Expenses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Utility Expenses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Utility Expenses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Write Off - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Write Off - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Write Off - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Overdraft Account - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Overdraft Account - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Bank Overdraft Account - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cash - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cost of Goods Sold - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cost of Goods Sold - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Cost of Goods Sold - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Creditors - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Creditors - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Creditors - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Expense - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Expense - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Expense - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Payable - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Payable - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Customs Duty Payable - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Debtors - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Debtors - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Debtors - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Demo Bank - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Demo Bank - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Demo Bank - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Earnest Money - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Earnest Money - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Earnest Money - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses Included In Valuation - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses Included In Valuation - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Expenses Included In Valuation - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax CGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax IGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Input Tax SGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "ISD Distribution Provisional - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "ISD Distribution Provisional - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "ISD Distribution Provisional - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST Refund - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST Refund - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax CGST Refund - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST Refund - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST Refund - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax IGST Refund - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST RCM - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST RCM - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST RCM - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST Refund - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST Refund - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Output Tax SGST Refund - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Payroll Payable - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Payroll Payable - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Payroll Payable - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Secured Loans - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Secured Loans - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Secured Loans - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Adjustment - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Adjustment - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Adjustment - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock In Hand - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock In Hand - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock In Hand - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Received But Not Billed - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Received But Not Billed - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Stock Received But Not Billed - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS Payable - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS Payable - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "TDS Payable - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Unsecured Loans - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Unsecured Loans - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Unsecured Loans - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Receivables - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Payables - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Receivables - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Payables - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Receivables - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Account",
+      "name": "Intercompany Payables - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "ABC Components Pvt Ltd - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "ABC Displays Pvt Ltd - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "A Better Computer - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Administration - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Administration - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Administration - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Finance - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Finance - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Finance - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Inventory - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Inventory - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Inventory - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Main - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Main - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Main - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Manufacturing - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Manufacturing - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Manufacturing - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Purchase - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Purchase - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Purchase - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Quality Control - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Quality Control - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Quality Control - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Sales - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Sales - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Cost Center",
+      "name": "Sales - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "All Departments",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Accounts - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Accounts - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Accounts - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Administration - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Administration - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Administration - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Customer Service - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Customer Service - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Customer Service - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Dispatch - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Dispatch - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Dispatch - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Human Resources - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Human Resources - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Human Resources - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Inventory - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Inventory - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Inventory - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Department",
+      "name": "Legal - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Legal - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Legal - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Management - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Management - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Management - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Marketing - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Marketing - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Marketing - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Operations - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Operations - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Operations - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Production - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Production - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Production - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Purchase - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Purchase - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Purchase - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Quality Management - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Quality Management - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Quality Management - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Research & Development - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Research & Development - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Research & Development - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Sales - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Sales - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Department",
+      "name": "Sales - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "All Warehouses - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "All Warehouses - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "All Warehouses - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Rejected Materials - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Rejected Materials - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Rejected Materials - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABCC",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABCD",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABCC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Finished Goods - ABCD",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABCC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Goods In Transit - ABCD",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABCC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Stores - ABCD",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABCC",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Warehouse",
+      "name": "Work In Progress - ABCD",
+      "action": "filled_missing",
+      "fields": [
+        "account"
+      ]
+    },
+    {
+      "doctype": "Company",
+      "name": "ABC Components Pvt Ltd",
+      "action": "filled_missing",
+      "fields": [
+        "default_holiday_list",
+        "default_bank_account",
+        "default_selling_terms",
+        "default_buying_terms",
+        "default_in_transit_warehouse",
+        "default_operating_cost_account",
+        "default_wip_warehouse",
+        "default_fg_warehouse",
+        "default_scrap_warehouse"
+      ]
+    },
+    {
+      "doctype": "Company",
+      "name": "ABC Displays Pvt Ltd",
+      "action": "filled_missing",
+      "fields": [
+        "default_holiday_list",
+        "default_bank_account",
+        "default_selling_terms",
+        "default_buying_terms",
+        "default_in_transit_warehouse",
+        "default_operating_cost_account",
+        "default_wip_warehouse",
+        "default_fg_warehouse",
+        "default_scrap_warehouse"
+      ]
+    },
+    {
+      "doctype": "Company",
+      "name": "A Better Computer",
+      "action": "filled_missing",
+      "fields": [
+        "default_holiday_list",
+        "default_bank_account",
+        "default_selling_terms",
+        "default_buying_terms",
+        "default_in_transit_warehouse",
+        "default_operating_cost_account",
+        "default_wip_warehouse",
+        "default_fg_warehouse",
+        "default_scrap_warehouse"
+      ]
+    },
+    {
+      "doctype": "Price List",
+      "name": "Intercompany",
+      "action": "created"
+    },
+    {
+      "doctype": "Price List",
+      "name": "Standard Buying",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Price List",
+      "name": "Standard Selling",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC Advance",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC Net 15",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC Net 30",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC Net 45",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC 30 Percent Advance",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Term",
+      "name": "ABC 70 Percent Balance",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Terms Template",
+      "name": "ABC Advance",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Terms Template",
+      "name": "ABC Net 15",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Terms Template",
+      "name": "ABC Net 30",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Terms Template",
+      "name": "ABC Net 45",
+      "action": "created"
+    },
+    {
+      "doctype": "Payment Terms Template",
+      "name": "ABC 30 Advance 70 Net 30",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "All Supplier Groups",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Display Components",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Electronic Components",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Internal Companies",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Laptop Accessories",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Laptop Batteries",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC LCD Panels",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Packaging Materials",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC PCB Boards",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC Processors",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC RAM Modules",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "ABC SSD Modules",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Distributor",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Electrical",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Hardware",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Local",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Pharmaceutical",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Raw Material",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier Group",
+      "name": "Services",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "All Customer Groups",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "ABC Corporate Customers",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "ABC Internal Companies",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "Commercial",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "Government",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "Individual",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Customer Group",
+      "name": "Non Profit",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Territory",
+      "name": "All Territories",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Territory",
+      "name": "India",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Territory",
+      "name": "Rest Of The World",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "ABC Components - Internal",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "ABC Displays - Internal",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Battery Systems Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Circuit Boards Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Display Parts Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Electronic Parts Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Laptop Accessories Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo LCD Panels Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Memory Modules Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Packaging Materials Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Silicon Processors Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Supplier",
+      "name": "Demo Storage Modules Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "ABC Electronics - Internal",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "Apex Business Solutions Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "Horizon Digital Services Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "Nexus IT Solutions Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "Quantum Software Systems Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Customer",
+      "name": "Vertex Technologies Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO ABC Components Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO ABC Components Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO ABC Displays Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO ABC Displays Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO A Better Computer-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO A Better Computer-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Apex Business Solutions Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Apex Business Solutions Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Battery Systems Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Battery Systems Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Circuit Boards Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Circuit Boards Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Display Parts Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Display Parts Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Electronic Parts Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Electronic Parts Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Laptop Accessories Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Laptop Accessories Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo LCD Panels Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo LCD Panels Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Memory Modules Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Memory Modules Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Packaging Materials Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Packaging Materials Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Silicon Processors Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Silicon Processors Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Storage Modules Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Demo Storage Modules Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Horizon Digital Services Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Horizon Digital Services Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Nexus IT Solutions Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Nexus IT Solutions Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Quantum Software Systems Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Quantum Software Systems Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Vertex Technologies Pvt Ltd-Billing",
+      "action": "created"
+    },
+    {
+      "doctype": "Address",
+      "name": "DEMO Vertex Technologies Pvt Ltd-Shipping",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-ABC Components Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-ABC Displays Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-A Better Computer",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Apex Business Solutions Pvt Ltd",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Battery Systems Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Circuit Boards Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Display Parts Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Electronic Parts Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Laptop Accessories Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo LCD Panels Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Memory Modules Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Packaging Materials Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Silicon Processors Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Demo Storage Modules Pvt Ltd",
+      "action": "created"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Horizon Digital Services Pvt Ltd",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Nexus IT Solutions Pvt Ltd",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Quantum Software Systems Pvt Ltd",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Contact",
+      "name": "Demo Office-Vertex Technologies Pvt Ltd",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Battery Performance",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Capacity Verification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Connectivity",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Connector Integrity",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Display Quality",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Electrical Functionality",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Keyboard Functionality",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Part Identification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Physical Condition",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Processor Verification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "RAM Verification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Resolution Verification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "SSD Verification",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Thermal Performance",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Touchpad Functionality",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Failed Functional Tests",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Dead Pixel Count",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Parameter",
+      "name": "Boot Test",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC Display Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC Finished Laptop Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC Incoming Electronics",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC Subassembly Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC Motherboard Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC RAM Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Quality Inspection Template",
+      "name": "ABC SSD Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Stock Settings",
+      "name": "Stock Settings",
+      "action": "filled_missing",
+      "fields": [
+        "enable_serial_and_batch_no_for_item"
+      ]
+    },
+    {
+      "doctype": "UOM",
+      "name": "Box",
+      "action": "skipped"
+    },
+    {
+      "doctype": "UOM",
+      "name": "Hour",
+      "action": "skipped"
+    },
+    {
+      "doctype": "UOM",
+      "name": "Nos",
+      "action": "skipped"
+    },
+    {
+      "doctype": "UOM",
+      "name": "Pack",
+      "action": "created"
+    },
+    {
+      "doctype": "UOM",
+      "name": "Set",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Brand",
+      "name": "ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Brand",
+      "name": "DemoMemory",
+      "action": "created"
+    },
+    {
+      "doctype": "Brand",
+      "name": "DemoParts",
+      "action": "created"
+    },
+    {
+      "doctype": "Brand",
+      "name": "DemoVision",
+      "action": "created"
+    },
+    {
+      "doctype": "Brand",
+      "name": "Intel",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "All Item Groups",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Accessories",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Consumable",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Finished Products",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Packaging Materials",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Products",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Raw Material",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Raw Materials",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Services",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Sub Assemblies",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Sub-Assemblies",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Display Assemblies",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Display Components",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Electronic Components",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Laptop Assembly Components",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Laptops",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "Motherboard Assemblies",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "RAM Kits",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Group",
+      "name": "SSD Assemblies",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Battery Capacity",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Colour",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Display Resolution",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Display Size",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Graphics Type",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Processor",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "RAM Capacity",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "Size",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Item Attribute",
+      "name": "SSD Capacity",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "ABC-LAPTOP",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "BATTERY-60",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CAP-PACK",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CHASSIS-14",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CHASSIS-156",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CON-PACK",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "COOLING-FAN",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CPU-I5",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CPU-I7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "CPU-I9",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-14-FHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-156-FHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-156-QHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-CABLE",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-FRAME-14",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-FRAME-156",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "DISP-SCREWS",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "GPU-DEDICATED",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "HEAT-SINK",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "HINGE-SET",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "KEYBOARD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "LAPTOP-BOX",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "LAPTOP-SCREWS",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "LCD-14-FHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "LCD-156-FHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "LCD-156-QHD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "MB-I5",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "MB-I7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "MB-I9",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "PCB-I5",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "PCB-I7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "PCB-I9",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "POWER-ADAPTER",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-08",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-16",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-32",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-KIT-08",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-KIT-16",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-KIT-32",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-KIT-64",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "RAM-PKG",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SPEAKER-SET",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-1024",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-2048",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-512",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-ASM-1024",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-ASM-2048",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-ASM-512",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "SSD-PKG",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "TOUCHPAD",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "WEBCAM",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "WIFI-MODULE",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "ABC-BUSINESS",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "ABC-DEVELOPER",
+      "action": "created"
+    },
+    {
+      "doctype": "Item",
+      "name": "ABC-PERFORMANCE",
+      "action": "created"
+    },
+    {
+      "doctype": "Manufacturing Settings",
+      "name": "Manufacturing Settings",
+      "action": "filled_missing",
+      "fields": [
+        "enable_operations_and_job_cards"
+      ]
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "ABC Electricity",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "ABC Labour",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "ABC Overheads",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "Consumables",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "Electricity",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "Rent",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Workstation Operating Component",
+      "name": "Wages",
+      "action": "skipped"
+    },
+    {
+      "doctype": "Workstation Type",
+      "name": "ABC Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation Type",
+      "name": "ABC Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation Type",
+      "name": "ABC Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Battery Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Chassis Preparation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Cooling System Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Display Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Final Laptop Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Final Quality Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Functional Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Keyboard and Touchpad Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Laptop Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC Motherboard Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC RAM Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABC SSD Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC Component Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC Component Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC Motherboard Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC PCB Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC RAM Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC RAM Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC SSD Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCC SSD Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCD Display Cable Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCD Display Frame Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCD Display Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCD Display Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Workstation",
+      "name": "ABCD LCD Panel Preparation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Battery Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Chassis Preparation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Cooling System Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Display Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Final Laptop Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Final Quality Inspection",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Functional Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Keyboard and Touchpad Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Laptop Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC Motherboard Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC RAM Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABC SSD Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC Component Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC Component Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC Motherboard Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC PCB Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC RAM Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC RAM Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC SSD Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCC SSD Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCD Display Cable Installation",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCD Display Frame Assembly",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCD Display Packing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCD Display Testing",
+      "action": "created"
+    },
+    {
+      "doctype": "Operation",
+      "name": "ABCD LCD Panel Preparation",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABC Performance Laptop",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABC Standard Laptop",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABCC Motherboard",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABCC RAM",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABCC SSD",
+      "action": "created"
+    },
+    {
+      "doctype": "Routing",
+      "name": "ABCD Display",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n427g31tes",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n42jg38pp9",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n431p2qbpl",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n432gmmkl7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n435u15rnp",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n43o8ijmdq",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n43ruhlah0",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n44ftmjmcs",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n44m8ndl0b",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n440fk7igh",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n44jstbins",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n451ecluph",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n45cjksmvm",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n45fd6kmq4",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n45mbbltni",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4596gniis",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n45u3j7lte",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n466d1g771",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n46nbgls54",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n46aj6ig6g",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n46fhh9djt",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n469uif1ce",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n46cdukg34",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n47d5rm7rr",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n47i3340mh",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n47lbu87c7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4720velfn",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n47m8b0c74",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n471a3u86m",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n48oqttir6",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n482kik9a4",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n480m3046r",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n48420ej5j",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n48hcfspuf",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n480nf8l14",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n49r0ccis5",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4971tr4df",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n49hdoqh8j",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n498rp6buu",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n49et6tgah",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n49e9r03lo",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4a04ecnm7",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4asih5k2r",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4a6s0iin9",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4a63f8rm0",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4ag4rrkfo",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4algl38mj",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4bdauffu4",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4bcci4ddc",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4biohpm8k",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4b8tjmucp",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4bgiifaah",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4bsc9ceod",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4bh25a34e",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4c17v0rvk",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4co5tkrbn",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4c7q4t85o",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4cpgjp0fk",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4cdpo9p07",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4c2boq3k0",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4c721o0tk",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4ck76t0mr",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4cmufrcao",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d92451dp",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d81vsll8",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4dbfg8jqr",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d033rk0k",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4dmj423h8",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4dcjpgnsp",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d5f6a206",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4dur5r2e8",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4dkkusd4v",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d18inini",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4d39aj3gj",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4eeda6lqn",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4edmgfavu",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4e27o8bsm",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4es20v0oq",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4e7cjbcni",
+      "action": "created"
+    },
+    {
+      "doctype": "Item Price",
+      "name": "n4e6oardsn",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-DISP-14-FHD-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-DISP-156-FHD-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-DISP-156-QHD-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-MB-I5-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-MB-I7-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-MB-I9-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-RAM-KIT-08-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-RAM-KIT-16-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-RAM-KIT-32-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-RAM-KIT-64-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-SSD-ASM-1024-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-SSD-ASM-2048-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-SSD-ASM-512-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-ABC-BUSINESS-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-ABC-DEVELOPER-001",
+      "action": "created"
+    },
+    {
+      "doctype": "BOM",
+      "name": "BOM-ABC-PERFORMANCE-001",
+      "action": "created"
+    },
+    {
+      "doctype": "Tax Category",
+      "name": "In-State",
+      "action": "created"
+    },
+    {
+      "doctype": "Tax Category",
+      "name": "Out-State",
+      "action": "created"
+    },
+    {
+      "doctype": "Tax Category",
+      "name": "Registered Composition",
+      "action": "created"
+    },
+    {
+      "doctype": "Tax Category",
+      "name": "Reverse Charge In-State",
+      "action": "created"
+    },
+    {
+      "doctype": "Tax Category",
+      "name": "Reverse Charge Out-State",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST In-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST In-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST In-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST Out-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST Out-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST Out-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM In-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM In-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM In-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM Out-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM Out-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Sales Taxes and Charges Template",
+      "name": "Output GST RCM Out-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST In-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST In-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST In-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST Out-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST Out-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST Out-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM In-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM In-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM In-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM Out-state - ABC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM Out-state - ABCC",
+      "action": "created"
+    },
+    {
+      "doctype": "Purchase Taxes and Charges Template",
+      "name": "Input GST RCM Out-state - ABCD",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Accounts User",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Business Owner",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Customer",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Manufacturing User",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Purchase User",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Quality Inspector",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Sales User",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Stock User",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Company Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Purchase Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Purchase Master Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Warehouse Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Manufacturing Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Sales Manager",
+      "action": "created"
+    },
+    {
+      "doctype": "Role Profile",
+      "name": "ABC Accounts Manager",
+      "action": "created"
+    }
+  ],
+  "verification": {
+    "checks": 5106,
+    "errors": [],
+    "company_counts": {
+      "A Better Computer": {
+        "Account": 101,
+        "Cost Center": 9,
+        "Warehouse": 6,
+        "Department": 15,
+        "BOM": 3
+      },
+      "ABC Displays Pvt Ltd": {
+        "Account": 101,
+        "Cost Center": 9,
+        "Warehouse": 6,
+        "Department": 15,
+        "BOM": 3
+      },
+      "ABC Components Pvt Ltd": {
+        "Account": 101,
+        "Cost Center": 9,
+        "Warehouse": 6,
+        "Department": 15,
+        "BOM": 10
+      }
+    },
+    "bom_costs": [
+      {
+        "bom": "BOM-ABC-BUSINESS-001",
+        "company": "A Better Computer",
+        "material_cost": 34230.0,
+        "operating_cost": 880.0,
+        "total_cost": 35110.0
+      },
+      {
+        "bom": "BOM-ABC-DEVELOPER-001",
+        "company": "A Better Computer",
+        "material_cost": 47530.0,
+        "operating_cost": 880.0,
+        "total_cost": 48410.0
+      },
+      {
+        "bom": "BOM-ABC-PERFORMANCE-001",
+        "company": "A Better Computer",
+        "material_cost": 82330.0,
+        "operating_cost": 930.0,
+        "total_cost": 83260.0
+      },
+      {
+        "bom": "BOM-DISP-14-FHD-001",
+        "company": "ABC Displays Pvt Ltd",
+        "material_cost": 4130.0,
+        "operating_cost": 315.0,
+        "total_cost": 4445.0
+      },
+      {
+        "bom": "BOM-DISP-156-FHD-001",
+        "company": "ABC Displays Pvt Ltd",
+        "material_cost": 4930.0,
+        "operating_cost": 315.0,
+        "total_cost": 5245.0
+      },
+      {
+        "bom": "BOM-DISP-156-QHD-001",
+        "company": "ABC Displays Pvt Ltd",
+        "material_cost": 6930.0,
+        "operating_cost": 315.0,
+        "total_cost": 7245.0
+      },
+      {
+        "bom": "BOM-MB-I5-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 12850.0,
+        "operating_cost": 425.0,
+        "total_cost": 13275.0
+      },
+      {
+        "bom": "BOM-MB-I7-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 19850.0,
+        "operating_cost": 425.0,
+        "total_cost": 20275.0
+      },
+      {
+        "bom": "BOM-MB-I9-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 30350.0,
+        "operating_cost": 425.0,
+        "total_cost": 30775.0
+      },
+      {
+        "bom": "BOM-RAM-KIT-08-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 1050.0,
+        "operating_cost": 135.0,
+        "total_cost": 1185.0
+      },
+      {
+        "bom": "BOM-RAM-KIT-16-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 1850.0,
+        "operating_cost": 135.0,
+        "total_cost": 1985.0
+      },
+      {
+        "bom": "BOM-RAM-KIT-32-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 3250.0,
+        "operating_cost": 135.0,
+        "total_cost": 3385.0
+      },
+      {
+        "bom": "BOM-RAM-KIT-64-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 6450.0,
+        "operating_cost": 135.0,
+        "total_cost": 6585.0
+      },
+      {
+        "bom": "BOM-SSD-ASM-1024-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 3870.0,
+        "operating_cost": 135.0,
+        "total_cost": 4005.0
+      },
+      {
+        "bom": "BOM-SSD-ASM-2048-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 6770.0,
+        "operating_cost": 135.0,
+        "total_cost": 6905.0
+      },
+      {
+        "bom": "BOM-SSD-ASM-512-001",
+        "company": "ABC Components Pvt Ltd",
+        "material_cost": 2270.0,
+        "operating_cost": 135.0,
+        "total_cost": 2405.0
+      }
+    ],
+    "phase1_preserved": true
+  }
+}

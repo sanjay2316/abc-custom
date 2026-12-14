@@ -1,0 +1,117 @@
+{% extends "templates/abc_portal/base.html" %}
+
+{% block portal_content %}
+
+<h1>Customer Dashboard</h1>
+
+<p>Welcome, {{ customer_name | default("Customer") | e }}</p>
+
+<!-- Dashboard Cards -->
+
+<div class="abc-cards">
+
+    <div class="abc-card">
+        <h2>{{ total_quotations | default(0) }}</h2>
+        <p>Total Quotations</p>
+    </div>
+
+    <div class="abc-card">
+        <h2>{{ total_orders | default(0) }}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="abc-card">
+        <h2>{{ total_deliveries | default(0) }}</h2>
+        <p>Total Deliveries</p>
+    </div>
+
+    <div class="abc-card">
+        <h2>{{ pending_delivery | default(0) }}</h2>
+        <p>Pending Delivery Orders</p>
+    </div>
+
+</div>
+
+<!-- Laptop Configuration -->
+
+<div class="abc-panel">
+
+    <h3>Configure Your Laptop</h3>
+
+    <p>
+        Select processor, RAM, SSD and display specifications
+        based on your organization's requirements.
+    </p>
+
+    <a href="/abc-portal/configure" class="btn btn-primary">
+        Configure Laptop
+    </a>
+
+</div>
+
+<!-- Custom Requirement -->
+
+<div class="abc-panel">
+
+    <h3>Submit Custom Requirement</h3>
+
+    <p>
+        Share your business requirements with our team
+        to receive a customized laptop solution.
+    </p>
+
+    <a href="/abc-portal/requirement" class="btn btn-primary">
+        Submit Requirement
+    </a>
+
+</div>
+
+<!-- Recent Orders -->
+
+<div class="abc-panel">
+
+    <h3>Recent Orders</h3>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for order in recent_orders | default([]) %}
+
+            <tr>
+                <td>{{ order.name | e }}</td>
+                <td>{{ order.transaction_date }}</td>
+                <td>{{ order.status | e }}</td>
+                <td>{{ order.grand_total }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">
+                    No orders available.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="/abc-portal/orders">
+        View All Orders
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,642 @@
+{% extends "templates/abc_portal/base.html" %}
+
+{% block portal_content %}
+
+<h1>My Quotations</h1>
+
+<p>View and respond to quotations received from ABC Group.</p>
+
+
+<!-- Summary Cards -->
+
+<div class="abc-cards">
+
+    <div class="abc-card">
+        <h2>{{ total_quotations }}</h2>
+        <p>Total Quotations</p>
+    </div>
+
+    <div class="abc-card">
+        <h2 style="color: green;">
+            {{ open_quotations }}
+        </h2>
+        <p>Open</p>
+    </div>
+
+    <div class="abc-card">
+        <h2>{{ ordered_quotations }}</h2>
+        <p>Ordered</p>
+    </div>
+
+    <div class="abc-card">
+        <h2 style="color: red;">
+            {{ expired_quotations }}
+        </h2>
+        <p>Expired</p>
+    </div>
+
+</div>
+
+
+<!-- Quotation List -->
+
+<div class="abc-panel">
+
+    <h3>Received Quotations</h3>
+
+    <hr>
+
+    {% for quotation in quotations %}
+
+    <div class="quotation-card">
+
+        <!-- Header -->
+
+        <div class="quotation-header">
+
+            <h4>{{ quotation.name | e }}</h4>
+
+            <span class="quotation-status">
+                {{ quotation.status | e }}
+            </span>
+
+        </div>
+
+
+        {% if quotation.custom_laptop_requirement %}
+
+        <p class="text-muted">
+            Requirement:
+            {{ quotation.custom_laptop_requirement | e }}
+        </p>
+
+        {% endif %}
+
+
+        <!-- Quotation Details -->
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <small>Customer</small>
+                <p>{{ quotation.party_name | e }}</p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <small>Quotation Date</small>
+                <p>{{ quotation.transaction_date }}</p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <small>Valid Till</small>
+                <p>{{ quotation.valid_till or "Not Specified" }}</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+
+        <!-- Quotation Items -->
+
+        <h5>Laptop Details</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>UOM</th>
+                        <th class="text-right">Rate</th>
+                        <th class="text-right">Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in quotation["items"] %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ item.item_name | e }}</strong>
+                            <br>
+                            <small>{{ item.item_code | e }}</small>
+                        </td>
+
+                        <td>{{ item.qty }}</td>
+
+                        <td>{{ item.uom | e }}</td>
+
+                        <td class="text-right">
+
+                            {{ frappe.format(
+                            item.rate,
+                            {
+                            "fieldtype": "Currency",
+                            "options": quotation.currency
+                            }
+                            ) }}
+
+                        </td>
+
+                        <td class="text-right">
+
+                            {{ frappe.format(
+                            item.amount,
+                            {
+                            "fieldtype": "Currency",
+                            "options": quotation.currency
+                            }
+                            ) }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Pricing Summary -->
+
+        <div class="quotation-totals">
+
+            <div class="total-row">
+
+                <span>Net Total</span>
+
+                <strong>
+                    {{ frappe.format(
+                    quotation.net_total,
+                    {
+                    "fieldtype": "Currency",
+                    "options": quotation.currency
+                    }
+                    ) }}
+                </strong>
+
+            </div>
+
+            <div class="total-row">
+
+                <span>Taxes and Charges</span>
+
+                <strong>
+                    {{ frappe.format(
+                    quotation.total_taxes_and_charges,
+                    {
+                    "fieldtype": "Currency",
+                    "options": quotation.currency
+                    }
+                    ) }}
+                </strong>
+
+            </div>
+
+            <hr>
+
+            <div class="total-row grand-total">
+
+                <span>Grand Total</span>
+
+                <strong>
+                    {{ frappe.format(
+                    quotation.grand_total,
+                    {
+                    "fieldtype": "Currency",
+                    "options": quotation.currency
+                    }
+                    ) }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Customer Approval Status -->
+
+        {% if quotation.custom_laptop_requirement %}
+
+        <hr>
+
+        <div class="approval-section">
+
+            <h5>Customer Approval</h5>
+
+            <span class="approval-status
+                {% if quotation.approval_status == 'Accepted' %}
+                    status-accepted
+                {% elif quotation.approval_status == 'Rejected' %}
+                    status-rejected
+                {% else %}
+                    status-pending
+                {% endif %}
+            ">
+                {{ quotation.approval_status | e }}
+            </span>
+
+
+            {% if quotation.custom_customer_responded_on %}
+
+            <p class="text-muted mt-2">
+
+                Responded On:
+                {{ quotation.custom_customer_responded_on }}
+
+            </p>
+
+            {% endif %}
+
+
+            <!-- Accepted Quotation -->
+
+            {% if quotation.approval_status == "Accepted" %}
+
+            <div class="alert alert-success mt-3">
+
+                You have accepted this quotation.
+
+                {% if quotation.status == "Open" %}
+
+                Our sales team will process your order.
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Rejected Quotation -->
+
+            {% elif quotation.approval_status == "Rejected" %}
+
+            <div class="alert alert-danger mt-3">
+
+                You have rejected this quotation.
+
+                {% if quotation.custom_customer_rejection_reason %}
+
+                <hr>
+
+                <strong>Reason:</strong>
+
+                <p>
+                    {{ quotation.custom_customer_rejection_reason | e }}
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Expired Quotation -->
+
+            {% elif quotation.is_expired or quotation.status == "Expired" %}
+
+            <div class="alert alert-warning mt-3">
+
+                This quotation has expired.
+                Please contact our sales team.
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- Accept and Reject Buttons -->
+
+            {% if quotation.can_respond %}
+
+            <div class="quotation-actions mt-3">
+
+                <button type="button" class="btn btn-primary quotation-action" data-quotation="{{ quotation.name | e }}"
+                    data-action="accept">
+                    Accept Quotation
+                </button>
+
+                <button type="button" class="btn btn-outline-danger quotation-action"
+                    data-quotation="{{ quotation.name | e }}" data-action="reject">
+                    Reject Quotation
+                </button>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- View Orders -->
+
+        {% if quotation.status == "Ordered" %}
+
+        <hr>
+
+        <a href="/abc-portal/orders" class="btn btn-primary">
+
+            View Orders
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center p-4">
+
+        <h4>No Quotations Found</h4>
+
+        <p>
+            Quotations prepared by our sales team
+            will appear here.
+        </p>
+
+        <a href="/abc-portal/requirements" class="btn btn-primary">
+
+            View My Requirements
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+    {% if quotations %}
+
+    <small>Showing up to 50 recent quotations.</small>
+
+    {% endif %}
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script>
+
+    (() => {
+
+        let isSubmitting = false;
+
+        const actionButtons = document.querySelectorAll(
+            ".quotation-action"
+        );
+
+
+        // Send customer response to backend
+
+        async function respond_to_quotation(
+            quotationName,
+            action,
+            reason = null
+        ) {
+
+            if (isSubmitting) {
+                return;
+            }
+
+            isSubmitting = true;
+
+            actionButtons.forEach(button => {
+                button.disabled = true;
+            });
+
+            try {
+
+                const response = await frappe.call({
+
+                    method: "eval.portal.quotation.respond_to_quotation",
+
+                    type: "POST",
+
+                    args: {
+                        quotation_name: quotationName,
+                        action: action,
+                        reason: reason
+                    },
+
+                    freeze: true,
+
+                    freeze_message: "Processing your response..."
+
+                });
+
+                if (!response.message?.approval_status) {
+
+                    throw new Error("Invalid server response");
+
+                }
+
+                window.location.reload();
+
+            } catch (error) {
+
+                console.error(error);
+
+                frappe.msgprint(
+                    "Unable to record your response. " +
+                    "Please refresh the page and check the current status."
+                );
+
+            } finally {
+
+                isSubmitting = false;
+
+                actionButtons.forEach(button => {
+                    button.disabled = false;
+                });
+
+            }
+
+        }
+
+
+        // Accept quotation confirmation
+
+        function accept_quotation(quotationName) {
+
+            frappe.confirm(
+
+                "Are you sure you want to accept this quotation?",
+
+                () => {
+
+                    respond_to_quotation(
+                        quotationName,
+                        "accept"
+                    );
+
+                }
+
+            );
+
+        }
+
+
+        // Reject quotation dialog
+
+        function reject_quotation(quotationName) {
+
+            frappe.prompt(
+
+                [
+                    {
+                        label: "Rejection Reason",
+                        fieldname: "reason",
+                        fieldtype: "Small Text",
+                        reqd: 1
+                    }
+                ],
+
+                values => {
+
+                    respond_to_quotation(
+                        quotationName,
+                        "reject",
+                        values.reason
+                    );
+
+                },
+
+                "Reject Quotation",
+
+                "Confirm Rejection"
+
+            );
+
+        }
+
+
+        // Button click event
+
+        actionButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                if (isSubmitting) {
+                    return;
+                }
+
+                const quotationName = button.dataset.quotation;
+
+                const action = button.dataset.action;
+
+                if (action === "accept") {
+
+                    accept_quotation(quotationName);
+
+                } else if (action === "reject") {
+
+                    reject_quotation(quotationName);
+
+                }
+
+            });
+
+        });
+
+    })();
+
+</script>
+
+
+<!-- Styles -->
+
+<style>
+    .quotation-card {
+        background: white;
+        border: 1px solid #e1e6eb;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .quotation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .quotation-header h4 {
+        color: #0b1f3a;
+        margin: 0;
+    }
+
+    .quotation-card small {
+        color: #64748b;
+    }
+
+    .quotation-status {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .quotation-totals {
+        max-width: 400px;
+        margin-left: auto;
+        margin-top: 20px;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    .grand-total {
+        color: #00a3a1;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .approval-status {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-accepted {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-rejected {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .quotation-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+</style>
+
+{% endblock %}

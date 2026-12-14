@@ -1,0 +1,44 @@
+{% extends "templates/abc_portal/base.html" %}
+{% block portal_content %}
+<h1>My Orders</h1>
+<p>Track accepted orders, production and partial deliveries.</p>
+<div class="abc-cards">
+    <div class="abc-card"><h2>{{ total_orders }}</h2><p>Total Orders</p></div>
+    <div class="abc-card"><h2>{{ pending_orders }}</h2><p>Pending Delivery</p></div>
+</div>
+{% for order in orders %}
+<div class="abc-panel abc-order">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <h4>{{ order.name | e }}</h4><strong>{{ order.status | e }}</strong>
+    </div>
+    <p>{{ order.customer | e }} · Ordered: {{ order.transaction_date }} · Expected: {{ order.delivery_date or "Not specified" }}</p>
+    <div class="table-responsive"><table class="table table-bordered">
+        <thead><tr><th>Item</th><th>Ordered</th><th>Delivered</th></tr></thead>
+        <tbody>{% for row in order["items"] %}<tr><td>{{ row.item_name | e }}<br><small>{{ row.item_code | e }}</small></td><td>{{ row.qty }} {{ row.uom | e }}</td><td>{{ row.delivered_qty or 0 }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p><strong>Order total:</strong> {{ frappe.format(order.grand_total, {"fieldtype": "Currency", "options": order.currency}) }}</p>
+    <h5>Manufacturing</h5>
+    {% if order.work_order_count %}
+    <p>Finished units: {{ order.produced_qty }} / {{ order.ordered_qty }} (stock UOM)</p>
+    <progress max="100" value="{{ order.production_percent }}"></progress> {{ order.production_percent }}%
+    {% if order.has_job_cards %}
+    <p class="mt-3">Recorded Job Card progress</p>
+    <progress max="100" value="{{ order.job_percent }}"></progress> {{ order.job_percent }}%
+    <small class="d-block text-muted">Recorded operation quantities; not a finished-laptop count or schedule forecast.</small>
+    <details class="mt-3"><summary>Operation progress</summary>
+        <table class="table table-sm mt-2"><thead><tr><th>Operation</th><th>Completed</th><th>Planned</th></tr></thead><tbody>
+            {% for op in order.operations %}<tr><td>{{ op.operation | e }}</td><td>{{ op.completed }}</td><td>{{ op.planned }}</td></tr>{% endfor %}
+        </tbody></table>
+    </details>
+    {% else %}<p class="text-muted">No Job Cards recorded yet.</p>{% endif %}
+    {% else %}<p class="text-muted">No submitted final assembly Work Order yet.</p>{% endif %}
+    <h5 class="mt-4">Delivery progress</h5>
+    <progress max="100" value="{{ order.delivery_percent }}"></progress> {{ order.delivery_percent }}%
+    <p class="mt-3"><a href="/abc-portal/deliveries" class="btn btn-secondary">View Deliveries</a></p>
+</div>
+{% else %}
+<div class="abc-panel text-center"><h4>No Orders Found</h4><p>Submitted orders will appear here after the sales team processes your accepted quotation.</p><a href="/abc-portal/quotations" class="btn btn-primary">My Quotations</a></div>
+{% endfor %}
+{% if orders %}<small>Showing up to 50 recent orders.</small>{% endif %}
+<style>.abc-order progress{width: min(75%, 420px);height:14px;accent-color:#00a3a1;vertical-align:middle}.abc-order h4{color:#0b1f3a}</style>
+{% endblock %}

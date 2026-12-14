@@ -1,0 +1,10 @@
+{
+  "site": "frappe.finaleval",
+  "prefix": "20261213_180932-frappe_finaleval",
+  "files": {
+    "20261213_180932-frappe_finaleval-database.sql.gz": "ddae50f67ec56568e5dc7e178176182a50b50504b47a49560d7c6c0a65e4d1b7",
+    "20261213_180932-frappe_finaleval-files.tar": "8a72117974b1dfbe8361375ceecaedc1f990f5f389449e1029c6ac4028b2d9ac",
+    "20261213_180932-frappe_finaleval-private-files.tar": "bc4b4bf929ad7a9a390b7ee69e8656637a9ef57851a1e2a4281faac998aa4390",
+    "20261213_180932-frappe_finaleval-site_config_backup.json": "4e554ea6b121fe9493666ff490539be62eef213e8abdfaf4c674e17e5c35a9a6"
+  }
+}
